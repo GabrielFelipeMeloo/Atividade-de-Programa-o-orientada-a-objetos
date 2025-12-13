@@ -2,7 +2,7 @@
 
 ## 1. Print do console mostrando o erro de Overbooking (Parte I)
 
-![Overbooking](Codigo_e_imagens/Imagens/overbooking.png)
+
 
 Como pode ser visto na imagem, o sistema sem sincronização permitiu que mais de 5 passagens fossem vendidas, resultando em assentos negativos (-1). Isso ocorreu porque múltiplas threads verificaram a disponibilidade ao mesmo tempo, todas passaram pela verificação, e todas decrementaram o contador, causando overbooking.
 
@@ -24,6 +24,6 @@ Com `wait()`, a thread entra em estado de espera passiva e libera o lock, não c
 
 ## 4. Resultado Final
 
-![Concorrência Correta](Codigo_e_imagens/Imagens/concorrencia_correta.png)
+![Concorrência Correta](Codigo_e_imagens/Imagens/concorrencia.png)
 
 Com todas as soluções implementadas (synchronized, wait/notify e Semaphore), o sistema funciona corretamente: apenas 5 passagens são vendidas, agentes aguardam por cancelamentos quando não há vagas, e no máximo 3 agentes acessam o sistema simultaneamente.
