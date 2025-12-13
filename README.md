@@ -1,12 +1,15 @@
 # Trabalho Prático: O Desafio da Concorrência na AMATUR
 
+
+Link para redirecionamento dos código: [Acessar o código](Codigo_e_imagens/Codigo)
+
 ## 1. Print do console mostrando o erro de Overbooking (Parte I)
 
 <p align="center">
   <img src="Codigo_e_imagens/Imagens/erro_overbooking.png" width="700">
 </p>
 
-Como pode ser visto na imagem, o sistema sem sincronização permitiu que mais de 5 passagens fossem vendidas, resultando em assentos negativos (-1). Isso ocorreu porque múltiplas threads verificaram a disponibilidade ao mesmo tempo, todas passaram pela verificação, e todas decrementaram o contador, causando overbooking que é um erro de negócio.
+Como pode ser visto na imagem, o código sem as medidas de segurança e tratamento resultaram em um sistema sem sincronização permitiu que mais de 5 passagens fossem vendidas, resultando em assentos negativos (-1). Isso ocorreu porque múltiplas threads verificaram a disponibilidade ao mesmo tempo, todas passaram pela verificação, e todas decrementaram o contador, causando overbooking que é um erro de negócio.
 
 ---
 
@@ -30,4 +33,4 @@ Com `wait()`, a thread entra em estado de espera passiva e libera o lock, não c
   <img src="Codigo_e_imagens/Imagens/concorrencia.jpg" width="700">
 </p>
 
-Com todas as soluções implementadas (synchronized, wait/notify e Semaphore), o sistema funciona corretamente: apenas 5 passagens são vendidas, agentes aguardam por cancelamentos quando não há vagas(como na imagem acima), e no máximo 3 agentes acessam o sistema simultaneamente.
+Com todas as soluções implementadas (synchronized, wait/notify e Semaphore), o código/sistema funciona corretamente: apenas 5 passagens são vendidas, agentes aguardam por cancelamentos quando não há vagas(como na imagem acima), e no máximo 3 agentes acessam o sistema simultaneamente.
