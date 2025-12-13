@@ -1,2 +1,29 @@
-# Atividade-de-Programa-o-orientada-a-objetos
-Repositório para a entrega da atividade de Programação orientada a objetos
+# Trabalho Prático: O Desafio da Concorrência na AMATUR
+
+## 1. Print do console mostrando o erro de Overbooking (Parte I)
+
+![Overbooking](Codigo_e_imagens/Imagens/overbooking.png)
+
+Como pode ser visto na imagem, o sistema sem sincronização permitiu que mais de 5 passagens fossem vendidas, resultando em assentos negativos (-1). Isso ocorreu porque múltiplas threads verificaram a disponibilidade ao mesmo tempo, todas passaram pela verificação, e todas decrementaram o contador, causando overbooking.
+
+---
+
+## 2. Explicação de como o `synchronized` resolveu a inconsistência de dados
+
+O `synchronized` garante que apenas uma thread por vez execute o bloco crítico do código. Ao envolver a verificação e o decremento dos assentos em um bloco `synchronized(this)`, tornamos a operação atômica. Isso significa que uma thread só pode verificar e decrementar após a outra terminar completamente, impedindo que múltiplas threads vendam o mesmo assento.
+
+---
+
+## 3. Explicação de como o `wait/notify` economiza CPU evitando busy-waiting
+
+Sem `wait/notify`, uma thread que não encontra assentos disponíveis ficaria em loop verificando constantemente se há vagas (busy-waiting), consumindo CPU inutilmente.
+
+Com `wait()`, a thread entra em estado de espera passiva e libera o lock, não consumindo CPU. Quando um cancelamento ocorre, `notifyAll()` acorda as threads em espera, que então competem novamente pelo lock e verificam se há assentos disponíveis.
+
+---
+
+## 4. Resultado Final
+
+![Concorrência Correta](Codigo_e_imagens/Imagens/concorrencia_correta.png)
+
+Com todas as soluções implementadas (synchronized, wait/notify e Semaphore), o sistema funciona corretamente: apenas 5 passagens são vendidas, agentes aguardam por cancelamentos quando não há vagas, e no máximo 3 agentes acessam o sistema simultaneamente.
